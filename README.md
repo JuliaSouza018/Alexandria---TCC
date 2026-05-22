@@ -1,127 +1,137 @@
-# Plataforma de Comunicação Elgin
+# 📚 Alexandria
 
-Projeto educacional em linguagem C para integração com impressoras térmicas Elgin via DLL (`E1_Impressora01.dll`). O programa oferece um menu interativo no terminal que permite configurar a conexão, imprimir textos, QR Codes, códigos de barras, XMLs do SAT e controlar periféricos como gaveta e sinal sonoro.
+> Plataforma de troca e compartilhamento de livros entre usuários.
+
+Alexandria é uma aplicação web desenvolvida como Trabalho de Conclusão de Curso (TCC) que permite aos usuários cadastrar livros que não utilizam mais, ganhar pontos por cada exemplar disponibilizado e utilizar esses pontos para adquirir livros de outros usuários — tudo sem necessidade de dinheiro.
 
 ---
 
-## Estrutura do Projeto
+## ✨ Funcionalidades
+
+- **Cadastro e login** com verificação de e-mail (Firebase Authentication)
+- **Catálogo de livros** com busca por título, autor ou ISBN
+- **Cadastro de livros** pelo usuário, com upload de imagens via Cloudinary
+- **Sistema de moedas/pontos** — ganhe 1 ponto por cada livro cadastrado e use pontos para solicitar livros
+- **Minha estante** — organize seus livros em: *Meus Livros*, *Livros Lidos* e *Lista de Desejos*
+- **Chat em tempo real** entre usuários para combinar trocas
+- **Perfil do usuário** com edição de informações pessoais
+- **Compra de moedas** com opções de pagamento (crédito, débito e Pix)
+- **Sistema de avaliações** com estrelas para livros e usuários
+- **Filtro por gênero literário** (Ficção, Romance, Aventura, Terror, Infantil, etc.)
+- **Página de ajuda** e FAQ
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+| Camada | Tecnologia |
+|--------|------------|
+| Frontend | HTML5, CSS3, JavaScript (ES Modules) |
+| Estilização | Bootstrap 5, CSS customizado |
+| Backend / Banco de dados | Firebase Firestore |
+| Autenticação | Firebase Authentication |
+| Armazenamento de imagens | Cloudinary |
+| Fontes | Bebas Neue, New Amsterdam |
+
+---
+
+## 📁 Estrutura do Projeto
 
 ```
-Plataforma-de-Comunica-o-Elgin-main/
-├── C Aluno/
-│   ├── projeto.c              # Código-fonte principal (C)
-│   ├── projeto.exe            # Executável compilado (Windows)
-│   ├── E1_Impressora01.dll    # DLL da Elgin (necessária em tempo de execução)
-│   ├── XMLSAT.xml             # XML de exemplo para impressão SAT
-│   ├── NFCe.xml               # XML de exemplo NFC-e
-│   ├── NFCeCancelamento.xml   # XML de exemplo cancelamento NFC-e
-│   └── CANC_SAT.xml           # XML de exemplo cancelamento SAT
-└── README.md
+Alexandria-TCC-main/
+├── public/
+│   ├── index.html              # Página inicial (Home)
+│   ├── css/                    # Estilos por página
+│   │   ├── home.css
+│   │   ├── login.css
+│   │   ├── chat.css
+│   │   └── ...
+│   ├── js/                     # Scripts por funcionalidade
+│   │   ├── home.js
+│   │   ├── login.js
+│   │   ├── chat.js
+│   │   ├── perfil.js
+│   │   ├── cadastro_livro.js
+│   │   └── firebase/
+│   │       ├── configuracao.js # Inicialização do Firebase
+│   │       └── configLivro.js  # Funções de busca de livros
+│   ├── pages/                  # Páginas HTML
+│   │   ├── login.html
+│   │   ├── TodosLivros.html
+│   │   ├── livro.html
+│   │   ├── chat.html
+│   │   ├── perfil.html
+│   │   ├── minha_estante.html
+│   │   ├── comprar_moedas.html
+│   │   ├── como_funciona.html
+│   │   ├── quem_somos.html
+│   │   └── ...
+│   ├── img/                    # Imagens e ícones
+│   └── fonts/                  # Fontes customizadas
 ```
 
 ---
 
-## Pré-requisitos
+## 🚀 Como Executar Localmente
 
-- **Sistema operacional:** Windows (a integração usa `windows.h`, `LoadLibrary` e `GetProcAddress`)
-- **Compilador:** GCC (MinGW/MSYS2) ou MSVC com suporte a C99
-- **DLL:** `E1_Impressora01.dll` deve estar no mesmo diretório do executável
-- **Hardware:** Impressora térmica Elgin compatível (i7, i7 Plus, i8, i9, ix, Fitpos, BK-T681, MP-4200, MP-4200 HS, MK, MP-2800)
+### Pré-requisitos
+
+- Navegador moderno (Chrome, Firefox, Edge)
+- Servidor local (ex: [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) no VS Code)
+
+> ⚠️ O projeto utiliza ES Modules (`import/export`), portanto **não funciona abrindo o arquivo HTML diretamente** no navegador — é necessário um servidor local.
+
+### Passos
+
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/seu-usuario/Alexandria-TCC.git
+   ```
+
+2. Abra a pasta no VS Code e inicie o Live Server clicando em **"Go Live"** na barra inferior.
+
+3. Acesse `http://127.0.0.1:5500/public/index.html` no navegador.
 
 ---
 
-## Como Compilar
+## 🔧 Configuração do Firebase
 
-Com GCC (MinGW):
+O arquivo de configuração do Firebase está em `public/js/firebase/configuracao.js`. Para rodar com seu próprio projeto Firebase:
 
-```bash
-gcc projeto.c -o projeto.exe
+1. Crie um projeto em [console.firebase.google.com](https://console.firebase.google.com)
+2. Ative **Firestore Database** e **Authentication** (provedor de e-mail/senha)
+3. Substitua os valores no arquivo de configuração:
+
+```js
+const firebaseConfig = {
+  apiKey: "SUA_API_KEY",
+  authDomain: "SEU_PROJETO.firebaseapp.com",
+  projectId: "SEU_PROJETO",
+  storageBucket: "SEU_PROJETO.appspot.com",
+  messagingSenderId: "SEU_SENDER_ID",
+  appId: "SEU_APP_ID"
+};
 ```
 
-> O executável compilado (`projeto.exe`) já está incluso na pasta `C Aluno/` para facilitar os testes.
+---
+
+## 📖 Como Funciona a Plataforma
+
+1. **Crie uma conta** e verifique seu e-mail
+2. **Cadastre livros** que você não usa mais — cada livro cadastrado vale **1 ponto**
+3. **Explore o catálogo** e encontre livros que deseja
+4. **Use seus pontos** para solicitar um livro a outro usuário
+5. **Combine a entrega** via chat integrado na plataforma
+6. Em falta de pontos, é possível **comprar moedas** diretamente pela plataforma
 
 ---
 
-## Como Executar
+## 👥 Autores
 
-1. Certifique-se de que `E1_Impressora01.dll` está na mesma pasta do executável.
-2. Execute o programa:
-
-```bash
-./projeto.exe
-```
-
-3. O menu interativo será exibido no terminal.
+Desenvolvido como TCC — contribuições e detalhes dos autores a preencher.
 
 ---
 
-## Menu de Funcionalidades
+## 📄 Licença
 
-| Opção | Descrição |
-|-------|-----------|
-| `1` | Configurar conexão (tipo, modelo, endereço/porta) |
-| `2` | Abrir conexão com a impressora |
-| `3` | Impressão de texto |
-| `4` | Impressão de QR Code |
-| `5` | Impressão de código de barras |
-| `6` | Impressão de XML SAT |
-| `7` | Impressão de XML Cancelamento SAT |
-| `8` | Abrir gaveta (padrão Elgin) |
-| `9` | Abrir gaveta (genérica) |
-| `10` | Emitir sinal sonoro |
-| `0` | Fechar conexão e sair |
-
----
-
-## Tipos de Conexão Suportados
-
-| Valor | Tipo |
-|-------|------|
-| 1 | USB |
-| 2 | RS232 (Serial) |
-| 3 | TCP/IP |
-| 4 | Bluetooth |
-| 5 | Impressoras acopladas (Android) |
-
----
-
-## Funções da DLL
-
-O projeto carrega dinamicamente as seguintes funções da `E1_Impressora01.dll`:
-
-| Função | Descrição |
-|--------|-----------|
-| `AbreConexaoImpressora` | Abre a conexão com a impressora |
-| `FechaConexaoImpressora` | Fecha a conexão |
-| `InicializaImpressora` | Inicializa o dispositivo |
-| `ImpressaoTexto` | Imprime texto simples |
-| `ImpressaoQRCode` | Imprime QR Code |
-| `ImpressaoCodigoBarras` | Imprime código de barras |
-| `ImprimeXMLSAT` | Imprime cupom fiscal SAT a partir de XML |
-| `ImprimeXMLCancelamentoSAT` | Imprime cancelamento SAT |
-| `AvancaPapel` | Avança o papel |
-| `Corte` | Aciona o corte do papel |
-| `AbreGavetaElgin` | Abre gaveta (protocolo Elgin) |
-| `AbreGaveta` | Abre gaveta (protocolo genérico) |
-| `SinalSonoro` | Emite sinal sonoro |
-
----
-
-## Contexto Educacional
-
-Este projeto é um exercício prático de programação em C com foco em:
-
-- Carregamento dinâmico de bibliotecas (`LoadLibrary` / `GetProcAddress`)
-- Uso de ponteiros de função com convenção de chamada `__stdcall` (WINAPI)
-- Leitura e envio de arquivos XML para dispositivos fiscais
-- Estruturação de menus interativos via terminal
-
-Várias funções contêm comentários `// TODO:` indicando onde os alunos devem implementar a lógica correspondente.
-
----
-
-## Observações
-
-- O arquivo `E1_Impressora01.dll` é fornecido pela Elgin e **não deve ser redistribuído** sem autorização.
-- Os XMLs de exemplo (`XMLSAT.xml`, `NFCe.xml`, etc.) são apenas para fins de teste.
-- A assinatura digital usada no cancelamento SAT (`imprimirXMLCancelamentoSAT`) é um exemplo fictício.
+Este projeto foi desenvolvido para fins acadêmicos.
